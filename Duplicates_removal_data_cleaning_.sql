@@ -10,14 +10,14 @@ FROM layoffs;
 SELECT COUNT(*) FROM layoffs_staging;
 
 
--- STEP 2: Inspect duplicates with a CTE (read-only, cannot delete from this)
+-- STEP 2: Inspect duplicates with a CTE 
 WITH duplicate_cte AS (
     SELECT *,
            ROW_NUMBER() OVER (
                PARTITION BY company,
                             location,
                             total_laid_off,
-                            `date`,
+                            date,
                             percentage_laid_off,
                             industry,
                             source,
