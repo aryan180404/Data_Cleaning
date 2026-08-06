@@ -20,8 +20,6 @@ SELECT COUNT(*) FROM layoffs_staging;
 
 DROP TABLE IF EXISTS layoffs_staging2;
 
--- Best Practice: Instead of guessing data types as TEXT, 
--- use LIKE to copy the exact schema, then alter it to add row_num.
 CREATE TABLE layoffs_staging2 LIKE layoffs;
 
 ALTER TABLE layoffs_staging2 ADD COLUMN row_num INT;
