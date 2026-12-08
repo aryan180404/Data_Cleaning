@@ -32,7 +32,7 @@ ORDER BY 1;
 
 UPDATE Data_cleaning.layoffs_staging2
 SET country = TRIM(TRAILING '.' FROM country)
-WHERE country = 'United States%';
+WHERE country LIKE 'United States%';
 
 SELECT `date`,
 STR_TO_DATE (`date`, '%m/%d/%Y')
@@ -60,7 +60,7 @@ AND t2.industry IS NOT NULL;
 UPDATE Data_cleaning.layoffs_staging2 t1
 JOIN Data_cleaning.layoffs_staging2 t2
 	ON t1.company = t2.company
-SET t1.company = t2.company
+SET t1.industry = t2.industry
 WHERE (t1.industry IS NULL OR t1.industry = '')
 AND t2.industry IS NOT NULL;
 

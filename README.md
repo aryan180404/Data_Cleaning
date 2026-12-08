@@ -9,6 +9,7 @@ MySQL scripts to clean a raw layoffs dataset. Removes duplicates, standardises v
 - MySQL 8.0+
 - Data_cleaning schema created
 - layoffs table populated from layoffs.xlsx
+- The scripts expect these columns: company, location, total_laid_off, date, percentage_laid_off, industry, source, stage, funds_raised, country, date_added. The `layoffs.csv` committed in this repo has a different layout (no `source` or `date_added` column, and `funds_raised_millions` instead of `funds_raised`), so it cannot be loaded into the table as-is. TODO: add the matching export (the layoffs.xlsx referenced above) or adapt the scripts to the CSV columns.
 
 ---
 
